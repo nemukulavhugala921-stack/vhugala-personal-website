@@ -5,6 +5,7 @@ import HeroGlobe from './components/hero/HeroGlobe'
 import AcademicJourney from './components/journey/AcademicJourney'
 import Projects from './components/projects/Projects'
 import Resume from './components/resume/Resume'
+import Knowledge from './components/knowledge/Knowledge'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -242,10 +243,7 @@ function App() {
       <Projects />
       <Resume />
 
-      <section id="knowledge" className="placeholder-section">
-        <p>03 / SHARING KNOWLEDGE</p>
-        <h2>Learning never stops.</h2>
-      </section>
+      <Knowledge />
 
       <section id="contact" className="placeholder-section">
         <p>04 / GET IN TOUCH</p>

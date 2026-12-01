@@ -1,0 +1,319 @@
+
+/* =========================================
+   KNOWLEDGE HUB
+========================================= */
+
+.knowledge-section {
+  position: relative;
+  padding: 120px 7%;
+  overflow: hidden;
+}
+
+.knowledge-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.knowledge-heading {
+  max-width: 760px;
+  margin-bottom: 55px;
+}
+
+.knowledge-heading h2 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  margin: 18px 0;
+}
+
+.knowledge-heading h2 span {
+  display: block;
+  color: var(--accent);
+}
+
+.knowledge-heading > p:last-child {
+  max-width: 620px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.knowledge-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 55px;
+  border: 1px solid rgba(22, 189, 244, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(
+    110deg,
+    rgba(22, 189, 244, 0.09),
+    rgba(14, 25, 42, 0.5)
+  );
+}
+
+.knowledge-intro-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--accent);
+  background: rgba(22, 189, 244, 0.12);
+}
+
+.knowledge-intro h3 {
+  margin: 2px 0 9px;
+  font-size: 1.15rem;
+}
+
+.knowledge-intro p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
+
+.knowledge-filter-area {
+  margin-bottom: 28px;
+}
+
+.knowledge-filter-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.knowledge-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.knowledge-filter {
+  padding: 11px 16px;
+  border: 1px solid rgba(137, 150, 170, 0.2);
+  border-radius: 8px;
+  color: #aab8ca;
+  background: rgba(14, 25, 42, 0.6);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.knowledge-filter:hover {
+  color: #ffffff;
+  border-color: rgba(22, 189, 244, 0.55);
+}
+
+.knowledge-filter.active {
+  color: #06111e;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.knowledge-filter:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   ARTICLE GRID
+========================================= */
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.knowledge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 290px;
+  padding: 28px;
+  border: 1px solid rgba(137, 150, 170, 0.16);
+  border-radius: 16px;
+  background: rgba(14, 25, 42, 0.58);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(22, 189, 244, 0.45);
+  background: rgba(17, 32, 52, 0.85);
+}
+
+.knowledge-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.knowledge-topic {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.knowledge-card-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(22, 189, 244, 0.2);
+  border-radius: 10px;
+  color: var(--accent);
+  background: rgba(22, 189, 244, 0.07);
+}
+
+.knowledge-card-category {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 0 0 10px;
+}
+
+.knowledge-card h3 {
+  max-width: 440px;
+  margin: 0 0 13px;
+  color: #edf6ff;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.knowledge-card-description {
+  color: var(--muted);
+  font-size: 0.87rem;
+  line-height: 1.75;
+  margin: 0 0 25px;
+}
+
+.knowledge-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid rgba(137, 150, 170, 0.13);
+}
+
+.knowledge-card-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.knowledge-coming-soon {
+  color: var(--accent) !important;
+}
+
+/* =========================================
+   CLOSING MESSAGE
+========================================= */
+
+.knowledge-footer {
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(137, 150, 170, 0.15);
+}
+
+.knowledge-footer > span {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.knowledge-footer p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 760px) {
+  .knowledge-section {
+    padding: 85px 6%;
+  }
+
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .knowledge-card {
+    min-height: 260px;
+    padding: 23px;
+  }
+
+  .knowledge-intro {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 430px) {
+  .knowledge-filters {
+    flex-direction: column;
+  }
+
+  .knowledge-filter {
+    text-align: left;
+  }
+
+  .knowledge-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .knowledge-card,
+  .knowledge-filter {
+    transition: none;
+  }
+
+  .knowledge-card:hover {
+    transform: none;
+  }
+}
