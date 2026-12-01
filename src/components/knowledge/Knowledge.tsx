@@ -1,16 +1,20 @@
 
-import { useState } from 'react'
+import { useRef, useState, type ComponentType } from 'react'
 import {
+  ArrowLeft,
   ArrowUpRight,
   BookOpen,
-  Code2,
   GraduationCap,
-  Lightbulb,
   Clock3,
 } from 'lucide-react'
 import './Knowledge.css'
 
-type Category = 'All' | 'Technical Insights' | 'Academic Journey' | 'Practical Tutorials'
+import UniversityArticle from './articles/UniversityArticle'
+import DreamArticle from './articles/DreamArticle'
+import SchoolArticle from './articles/SchoolArticle'
+import ConfidenceArticle from './articles/ConfidenceArticle'
+
+type Category = 'All' | 'Academic Journey'
 
 type Article = {
   id: number
@@ -24,79 +28,114 @@ type Article = {
 const articles: Article[] = [
   {
     id: 1,
-    title: 'Understanding Data Structures and Algorithms',
+    title: 'Things I Wish I Knew Before Starting University',
     description:
-      'Exploring the foundations of efficient problem-solving, from fundamental data structures to algorithmic thinking.',
-    category: 'Technical Insights',
-    readTime: 'Coming soon',
-    topic: 'Computer Science',
-  },
-  {
-    id: 2,
-    title: 'My Journey Through Computer Science at UCT',
-    description:
-      'Reflections on university life, challenges, personal growth and lessons from studying Computer Science and Computer Engineering.',
+      'Honest lessons about academic failure, university life, financial exclusion, personal growth and making the most of your university experience.',
     category: 'Academic Journey',
-    readTime: 'Coming soon',
+    readTime: '9 lessons',
     topic: 'University Life',
   },
   {
-    id: 3,
-    title: 'Learning Memory Management in C++',
+    id: 2,
+    title: 'Dare to Dream Beyond What You Have Seen',
     description:
-      'Exploring pointers, resource ownership, RAII and why understanding memory matters when writing reliable software.',
-    category: 'Technical Insights',
-    readTime: 'Coming soon',
-    topic: 'C++',
+      'A personal story about academic potential, discipline, overcoming inconsistency and discovering what you are capable of achieving.',
+    category: 'Academic Journey',
+    readTime: 'Personal story',
+    topic: 'Academic Growth',
+  },
+  {
+    id: 3,
+    title: 'Your School Is Not the Limit of Your World',
+    description:
+      'Why your environment does not have to define your ambitions, and how exploring opportunities beyond the classroom can change your journey.',
+    category: 'Academic Journey',
+    readTime: 'Personal reflection',
+    topic: 'Opportunities',
   },
   {
     id: 4,
-    title: 'Building an Embedded Game Server',
+    title: "Work on Your Confidence. Shyness Shouldn't Hold You Back.",
     description:
-      'A look into embedded development, state machines, firmware and serial communication through a practical project.',
-    category: 'Practical Tutorials',
-    readTime: 'Coming soon',
-    topic: 'Embedded Systems',
-  },
-  {
-    id: 5,
-    title: 'Preparing for Computer Science Exams',
-    description:
-      'Lessons on planning revision, practising past papers, identifying knowledge gaps and balancing preparation with rest.',
+      'My experience with shyness, stepping outside my comfort zone and gradually developing confidence through new opportunities.',
     category: 'Academic Journey',
-    readTime: 'Coming soon',
-    topic: 'Study Strategies',
-  },
-  {
-    id: 6,
-    title: 'Exploring Machine Learning with LSTMs',
-    description:
-      'An introduction to encoder-decoder architectures, attention mechanisms and sequence modelling through practical work.',
-    category: 'Practical Tutorials',
-    readTime: 'Coming soon',
-    topic: 'Machine Learning',
+    readTime: 'Personal reflection',
+    topic: 'Personal Growth',
   },
 ]
 
-const categories: Category[] = [
-  'All',
-  'Technical Insights',
-  'Academic Journey',
-  'Practical Tutorials',
-]
+const categories: Category[] = ['All', 'Academic Journey']
+
+const articleComponents: Record<number, ComponentType> = {
+  1: UniversityArticle,
+  2: DreamArticle,
+  3: SchoolArticle,
+  4: ConfidenceArticle,
+}
 
 function Knowledge() {
   const [activeCategory, setActiveCategory] = useState<Category>('All')
+  const [selectedArticle, setSelectedArticle] = useState<number | null>(null)
+
+  const articleRef = useRef<HTMLDivElement | null>(null)
+  const hubRef = useRef<HTMLDivElement | null>(null)
 
   const filteredArticles =
     activeCategory === 'All'
       ? articles
       : articles.filter((article) => article.category === activeCategory)
 
+  const SelectedArticle =
+    selectedArticle === null
+      ? null
+      : articleComponents[selectedArticle] ?? null
+
+  const openArticle = (articleId: number) => {
+    setSelectedArticle(articleId)
+
+    requestAnimationFrame(() => {
+      articleRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    })
+  }
+
+  const closeArticle = () => {
+    setSelectedArticle(null)
+
+    requestAnimationFrame(() => {
+      hubRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    })
+  }
+
+  if (SelectedArticle) {
+    return (
+      <section className="knowledge-section" id="knowledge">
+        <div className="knowledge-container">
+          <div className="knowledge-reading-top" ref={articleRef}>
+            <button
+              type="button"
+              className="knowledge-back-button"
+              onClick={closeArticle}
+            >
+              <ArrowLeft size={17} />
+              Back to Knowledge Hub
+            </button>
+          </div>
+
+          <SelectedArticle />
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className="knowledge-section" id="knowledge">
-      <div className="knowledge-container">
-
+      <div className="knowledge-container" ref={hubRef}>
         <div className="knowledge-heading">
           <p className="section-label">05 / KNOWLEDGE HUB</p>
           <h2>
@@ -104,8 +143,8 @@ function Knowledge() {
             <span> Growing as I go.</span>
           </h2>
           <p>
-            A space for ideas, technical discoveries, practical lessons
-            and experiences gathered along my journey in technology.
+            A space for personal experiences, honest advice and lessons
+            I hope will help other students along their journeys.
           </p>
         </div>
 
@@ -116,8 +155,8 @@ function Knowledge() {
           <div>
             <h3>Knowledge grows when shared.</h3>
             <p>
-              Explore topics I'm learning about, projects I'm working on
-              and lessons I hope will help other students and developers.
+              This is a space where I share experiences, lessons and
+              perspectives from my academic and personal journey.
             </p>
           </div>
         </div>
@@ -125,10 +164,10 @@ function Knowledge() {
         <div className="knowledge-filter-area">
           <div className="knowledge-filter-heading">
             <span>EXPLORE BY CATEGORY</span>
-            <span>{filteredArticles.length} topics</span>
+            <span>{filteredArticles.length} articles</span>
           </div>
 
-          <div className="knowledge-filters" aria-label="Filter topics">
+          <div className="knowledge-filters" aria-label="Filter articles">
             {categories.map((category) => (
               <button
                 key={category}
@@ -152,10 +191,9 @@ function Knowledge() {
             <article className="knowledge-card" key={article.id}>
               <div className="knowledge-card-top">
                 <span className="knowledge-topic">{article.topic}</span>
+
                 <span className="knowledge-card-icon">
-                  {article.category === 'Technical Insights' && <Code2 size={20} />}
-                  {article.category === 'Academic Journey' && <GraduationCap size={20} />}
-                  {article.category === 'Practical Tutorials' && <Lightbulb size={20} />}
+                  <GraduationCap size={20} />
                 </span>
               </div>
 
@@ -172,20 +210,24 @@ function Knowledge() {
                   <Clock3 size={14} />
                   {article.readTime}
                 </span>
-                <span className="knowledge-coming-soon">
-                  Coming soon
+
+                <button
+                  type="button"
+                  className="knowledge-read-button"
+                  onClick={() => openArticle(article.id)}
+                >
+                  Read article
                   <ArrowUpRight size={15} />
-                </span>
+                </button>
               </div>
             </article>
           ))}
         </div>
 
         <div className="knowledge-footer">
-          <span>ALWAYS LEARNING. ALWAYS BUILDING.</span>
-          <p>More ideas and articles will be added as the journey continues.</p>
+          <span>ALWAYS LEARNING. ALWAYS SHARING.</span>
+          <p>More articles will be added as the journey continues.</p>
         </div>
-
       </div>
     </section>
   )

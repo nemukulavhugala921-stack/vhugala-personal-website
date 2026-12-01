@@ -1,8 +1,8 @@
-
-import { useRef, useState, Suspense } from 'react'
+import { useRef, useState, useMemo, Suspense } from 'react'
 import { Canvas, useFrame, useLoader } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
 import * as THREE from 'three'
+
 
 
 function CityLights() {
@@ -140,12 +140,16 @@ function NetworkArcs() {
 
 function GlobeModel() {
   const globeRef = useRef<THREE.Group>(null)
-  const earthTexture = useLoader(
+ const earthTexture = useLoader(
   THREE.TextureLoader,
   '/textures/earth-map.svg'
 )
 
-earthTexture.colorSpace = THREE.SRGBColorSpace
+const configuredEarthTexture = useMemo(() => {
+  const texture = earthTexture.clone()
+  texture.colorSpace = THREE.SRGBColorSpace
+  return texture
+}, [earthTexture])
   const [isHovered, setIsHovered] = useState(false)
 
   useFrame((_, delta) => {
@@ -167,11 +171,11 @@ earthTexture.colorSpace = THREE.SRGBColorSpace
       <mesh>
         <sphereGeometry args={[1.35, 64, 64]} />
         <meshStandardMaterial
-            map={earthTexture}
+            map={configuredEarthTexture}
             roughness={0.8}
             metalness={0.15}
             emissive="#06243a"
-            emissiveMap={earthTexture}
+            emissiveMap={configuredEarthTexture}
             emissiveIntensity={0.35}
         />
       </mesh>
