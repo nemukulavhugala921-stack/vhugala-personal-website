@@ -6,6 +6,7 @@ import AcademicJourney from './components/journey/AcademicJourney'
 import Projects from './components/projects/Projects'
 import Resume from './components/resume/Resume'
 import Knowledge from './components/knowledge/Knowledge'
+import Contact from './components/contact/Contact'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -245,10 +246,7 @@ function App() {
 
       <Knowledge />
 
-      <section id="contact" className="placeholder-section">
-        <p>04 / GET IN TOUCH</p>
-        <h2>Let's build something meaningful.</h2>
-      </section>
+      <Contact />
     </main>
   )
 }
