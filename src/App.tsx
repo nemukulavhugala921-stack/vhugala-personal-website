@@ -171,8 +171,8 @@ function App() {
               </h3>
 
               <p>
-                I'm a Computer Science and Computer Engineering graduate
-                from the University of Cape Town, passionate about
+                I'm a third-year Computer Science and Computer Engineering
+                student at the University of Cape Town, passionate about
                 exploring technology and building solutions that solve
                 meaningful problems.
               </p>
