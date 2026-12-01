@@ -4,6 +4,7 @@ import './App.css'
 import HeroGlobe from './components/hero/HeroGlobe'
 import AcademicJourney from './components/journey/AcademicJourney'
 import Projects from './components/projects/Projects'
+import Resume from './components/resume/Resume'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -78,6 +79,14 @@ function App() {
     className={activeSection === 'projects' ? 'active' : ''}
   >
     Projects
+  </a>
+
+    <a
+    href="#resume"
+    onClick={closeMenu}
+    className={activeSection === 'resume' ? 'active' : ''}
+  >
+    Resume
   </a>
 
   <a
@@ -231,7 +240,8 @@ function App() {
       <AcademicJourney />
 
       <Projects />
-      
+      <Resume />
+
       <section id="knowledge" className="placeholder-section">
         <p>03 / SHARING KNOWLEDGE</p>
         <h2>Learning never stops.</h2>
