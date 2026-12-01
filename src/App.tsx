@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import HeroGlobe from './components/hero/HeroGlobe'
 import AcademicJourney from './components/journey/AcademicJourney'
+import Projects from './components/projects/Projects'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -229,11 +230,8 @@ function App() {
 
       <AcademicJourney />
 
-      <section id="projects" className="placeholder-section">
-        <p>02 / WHAT I BUILD</p>
-        <h2>Ideas into experiences.</h2>
-      </section>
-
+      <Projects />
+      
       <section id="knowledge" className="placeholder-section">
         <p>03 / SHARING KNOWLEDGE</p>
         <h2>Learning never stops.</h2>

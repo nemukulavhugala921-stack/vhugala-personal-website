@@ -5,13 +5,51 @@ import {
   Users,
   BookOpen,
   ChevronRight,
-  School,
-  Award,
-  Code2,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import './AcademicJourney.css'
 
-const chapters = [
+type HighlightGroup = {
+  category: string
+  icon: LucideIcon
+  items: string[]
+}
+
+type GalleryPhoto = {
+  src: string
+  alt: string
+  label: string
+}
+
+type ChapterBase = {
+  id: string
+  number: string
+  years: string
+  school: string
+  subtitle: string
+  description: string
+  reflection: string
+}
+
+type SchoolChapter = ChapterBase & {
+  type: 'primary' | 'high-school'
+  highlights: string[]
+  image?: string
+  imageAlt?: string
+  gallery?: never
+}
+
+type UniversityChapter = ChapterBase & {
+  type: 'university'
+  highlights: HighlightGroup[]
+  gallery: GalleryPhoto[]
+  image?: never
+  imageAlt?: never
+}
+
+type Chapter = SchoolChapter | UniversityChapter
+
+const chapters: Chapter[] = [
   {
     id: 'primary',
     number: '01',
@@ -141,22 +179,27 @@ function AcademicJourney() {
                 </p>
 
                 {chapter.type === 'university' ? (
-                  <div className="university-highlights">
-                    {chapter.highlights.map((group) => (
-                      <div className="highlight-group" key={group.category}>
-                        <h4>
-                          <group.icon size={17} aria-hidden="true" />
-                          {group.category}
-                        </h4>
-                        <ul>
-                          {group.items.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
+  <div className="university-highlights">
+    {chapter.highlights.map((group) => {
+      const Icon = group.icon
+
+      return (
+        <div className="highlight-group" key={group.category}>
+          <h4>
+            <Icon size={17} aria-hidden="true" />
+            {group.category}
+          </h4>
+
+          <ul>
+            {group.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    })}
+  </div>
+) : (
                   <div className="chapter-achievements">
                     <h4>
                       <Trophy size={17} aria-hidden="true" />
