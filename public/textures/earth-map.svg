@@ -1,0 +1,74 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1024" height="512" viewBox="0 0 1024 512">
+
+  <defs>
+    <pattern id="grid" width="64" height="64"
+             patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64"
+            fill="none"
+            stroke="#16bdf4"
+            stroke-opacity=".15"
+            stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Deep blue ocean -->
+  <rect width="1024" height="512" fill="#071a2d"/>
+
+  <!-- Geographic grid -->
+  <rect width="1024" height="512" fill="url(#grid)"/>
+
+  <!-- North America -->
+  <path d="M80 90 L130 55 L190 65 L230 100
+    L260 135 L235 165 L210 180 L190 220
+    L160 235 L130 205 L105 170 L75 145 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- Greenland -->
+  <path d="M270 45 L325 30 L355 60 L340 110
+    L300 125 L270 90 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- South America -->
+  <path d="M235 245 L275 250 L300 285 L290 330
+    L270 380 L250 440 L225 400 L210 345
+    L215 295 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- Europe and Asia -->
+  <path d="M420 105 L465 80 L520 75 L565 90
+    L620 75 L685 90 L740 105 L790 125
+    L840 160 L825 190 L780 185 L740 210
+    L700 195 L660 220 L620 200 L590 175
+    L550 190 L520 165 L490 180 L455 155
+    L425 160 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- Africa -->
+  <path d="M465 200 L520 185 L560 215
+    L570 270 L545 330 L515 390
+    L485 355 L460 300 L445 245 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- India and Southeast Asia -->
+  <path d="M620 220 L650 230 L665 270
+    L645 300 L625 270 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- Australia -->
+  <path d="M755 335 L810 325 L850 350
+    L840 385 L800 405 L765 385 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- Japan -->
+  <path d="M850 195 L860 210 L850 230 L840 215 Z"
+    fill="#0878a5" stroke="#16bdf4" stroke-width="3"/>
+
+  <!-- Subtle longitude and latitude lines -->
+  <g fill="none" stroke="#16bdf4"
+     stroke-opacity=".22" stroke-width="1">
+    <path d="M0 128H1024 M0 256H1024 M0 384H1024"/>
+    <path d="M256 0V512 M512 0V512 M768 0V512"/>
+  </g>
+</svg>

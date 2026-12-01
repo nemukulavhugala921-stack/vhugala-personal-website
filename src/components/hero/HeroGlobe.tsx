@@ -1,28 +1,178 @@
 
-import { useRef, Suspense } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { useRef, useState, Suspense } from 'react'
+import { Canvas, useFrame, useLoader } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 
-function GlobeModel() {
-  const globeRef = useRef<THREE.Group>(null)
 
-  // Animate the globe on every rendered frame.
-  useFrame((_, delta) => {
-    if (globeRef.current) {
-      globeRef.current.rotation.y += delta * 0.12
+function CityLights() {
+  const lightsRef = useRef<THREE.Group>(null)
+
+  const locations: [number, number, number][] = [
+    [0.2, 0.8, 1.05],
+    [-0.8, 0.3, 0.9],
+    [0.9, -0.2, 0.85],
+    [-0.4, -0.7, 0.95],
+    [0.7, 0.6, -0.8],
+    [-0.9, 0.1, -0.7],
+    [0.1, -0.9, -0.9],
+    [0.6, 0.4, 0.95],
+  ]
+
+  useFrame(({ clock }) => {
+    if (lightsRef.current) {
+      const pulse = 1 + Math.sin(clock.elapsedTime * 2) * 0.2
+      lightsRef.current.scale.setScalar(pulse)
     }
   })
 
   return (
-    <group ref={globeRef}>
+    <group ref={lightsRef}>
+      {locations.map((position, index) => (
+        <mesh key={index} position={position}>
+          <sphereGeometry args={[0.025, 12, 12]} />
+          <meshBasicMaterial
+            color="#7df9ff"
+            toneMapped={false}
+          />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+
+function ArcSignal({
+  curve,
+  offset,
+}: {
+  curve: THREE.QuadraticBezierCurve3
+  offset: number
+}) {
+  const signalRef = useRef<THREE.Mesh>(null)
+
+  useFrame(({ clock }) => {
+    if (signalRef.current) {
+      const progress =
+        (clock.elapsedTime * 0.12 + offset) % 1
+
+      const position = curve.getPointAt(progress)
+
+      signalRef.current.position.copy(position)
+    }
+  })
+
+  return (
+    <mesh ref={signalRef}>
+      <sphereGeometry args={[0.035, 16, 16]} />
+      <meshBasicMaterial
+        color="#7df9ff"
+        toneMapped={false}
+      />
+    </mesh>
+  )
+}
+
+
+
+function NetworkArcs() {
+  const connections: [THREE.Vector3, THREE.Vector3][] = [
+    [
+      new THREE.Vector3(0.2, 0.8, 1.05),
+      new THREE.Vector3(-0.8, 0.3, 0.9),
+    ],
+    [
+      new THREE.Vector3(0.9, -0.2, 0.85),
+      new THREE.Vector3(-0.4, -0.7, 0.95),
+    ],
+    [
+      new THREE.Vector3(0.6, 0.4, 0.95),
+      new THREE.Vector3(-0.9, 0.1, -0.7),
+    ],
+  ]
+
+  return (
+    <group>
+      {connections.map(([start, end], index) => {
+        const midpoint = start
+          .clone()
+          .add(end)
+          .multiplyScalar(0.5)
+
+        midpoint.normalize().multiplyScalar(1.8)
+
+        const curve = new THREE.QuadraticBezierCurve3(
+          start,
+          midpoint,
+          end
+        )
+
+        const points = curve.getPoints(50)
+
+        const geometry =
+          new THREE.BufferGeometry().setFromPoints(points)
+
+        const material = new THREE.LineBasicMaterial({
+          color: '#16bdf4',
+          transparent: true,
+          opacity: 0.7,
+        })
+
+        return (
+          <group key={index}>
+            <primitive
+              object={new THREE.Line(geometry, material)}
+            />
+
+            <ArcSignal
+              curve={curve}
+              offset={index / connections.length}
+            />
+          </group>
+        )
+      })}
+    </group>
+  )
+}
+
+
+
+
+function GlobeModel() {
+  const globeRef = useRef<THREE.Group>(null)
+  const earthTexture = useLoader(
+  THREE.TextureLoader,
+  '/textures/earth-map.svg'
+)
+
+earthTexture.colorSpace = THREE.SRGBColorSpace
+  const [isHovered, setIsHovered] = useState(false)
+
+  useFrame((_, delta) => {
+    if (globeRef.current) {
+      const targetSpeed = isHovered ? 0.3 : 0.12
+
+      globeRef.current.rotation.y += delta * targetSpeed
+    }
+  })
+
+
+  return (
+   <group
+        ref={globeRef}
+        onPointerEnter={() => setIsHovered(true)}
+        onPointerLeave={() => setIsHovered(false)}
+    >
       {/* Main globe */}
       <mesh>
         <sphereGeometry args={[1.35, 64, 64]} />
         <meshStandardMaterial
-          color="#10365b"
-          roughness={0.65}
-          metalness={0.4}
+            map={earthTexture}
+            roughness={0.8}
+            metalness={0.15}
+            emissive="#06243a"
+            emissiveMap={earthTexture}
+            emissiveIntensity={0.35}
         />
       </mesh>
 
@@ -37,16 +187,29 @@ function GlobeModel() {
         />
       </mesh>
 
-      {/* Atmospheric glow */}
-      <mesh>
-        <sphereGeometry args={[1.44, 64, 64]} />
+     {/* Glowing digital locations */}
+     <CityLights />
+
+     {/* Global network connections */}
+     <NetworkArcs />
+
+
+      
+
+      
+        {/* Atmospheric glow */}
+        <mesh>
+        <sphereGeometry args={[1.48, 64, 64]} />
         <meshBasicMaterial
-          color="#16bdf4"
-          side={THREE.BackSide}
-          transparent
-          opacity={0.12}
+            color="#16bdf4"
+            side={THREE.BackSide}
+            transparent
+            opacity={0.22}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
         />
-      </mesh>
+        </mesh>
+
 
       {/* Orbital ring */}
       <mesh rotation={[1.1, 0.3, 0.4]}>
@@ -109,11 +272,14 @@ export default function HeroGlobe() {
           />
         </Suspense>
 
-        {/* Interactive camera controls */}
         <OrbitControls
-          enablePan={false}
-          enableZoom={false}
-          rotateSpeed={0.5}
+            enablePan={false}
+            enableZoom={false}
+            enableRotate={true}
+            rotateSpeed={0.5}
+            autoRotate={false}
+            minPolarAngle={Math.PI / 3}
+            maxPolarAngle={Math.PI * 2 / 3}
         />
       </Canvas>
 
