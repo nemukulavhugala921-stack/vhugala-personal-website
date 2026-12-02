@@ -1,4 +1,5 @@
 
+import { useState, type FormEvent } from 'react'
 import {
   ArrowUpRight,
   Code2,
@@ -37,6 +38,20 @@ const contactLinks = [
 ]
 
 function Contact() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+    website: '',
+  })
+
+  const [submissionStatus, setSubmissionStatus] = useState<
+    'idle' | 'loading' | 'success' | 'error'
+  >('idle')
+
+  const [feedback, setFeedback] = useState('')
+
   const email = 'nemukulavhugala921@gmail.com'
 
   async function copyEmail() {
@@ -45,6 +60,59 @@ function Contact() {
       alert('Email address copied!')
     } catch {
       window.location.href = `mailto:${email}`
+    }
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    if (submissionStatus === 'loading') return
+
+    setSubmissionStatus('loading')
+    setFeedback('')
+
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL
+
+      if (!apiUrl) {
+        throw new Error('Contact service is not configured.')
+      }
+
+      const response = await fetch(`${apiUrl}/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      })
+
+      if (!response.ok) {
+        throw new Error(
+          response.status === 429
+            ? 'Too many messages. Please wait a minute before trying again.'
+            : 'We could not send your message. Please try again.',
+        )
+      }
+
+      setSubmissionStatus('success')
+      setFeedback(
+        'Your message has been sent successfully! Thank you for reaching out.',
+      )
+
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        website: '',
+      })
+    } catch (error) {
+      setSubmissionStatus('error')
+      setFeedback(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong. Please try again.',
+      )
     }
   }
 
@@ -72,10 +140,7 @@ function Contact() {
           <div className="contact-primary">
             <p className="contact-label">THE BEST WAY TO REACH ME</p>
 
-            <a
-              className="contact-email"
-              href={`mailto:${email}`}
-            >
+            <a className="contact-email" href={`mailto:${email}`}>
               {email}
               <ArrowUpRight size={22} aria-hidden="true" />
             </a>
@@ -120,6 +185,118 @@ function Contact() {
               )
             })}
           </div>
+        </div>
+
+        <div className="contact-form-section">
+          <div className="contact-form-heading">
+            <p className="contact-label">SEND A MESSAGE</p>
+            <h3>Let's start a conversation.</h3>
+            <p>Have something in mind? Fill in the details below.</p>
+          </div>
+
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="contact-form-row">
+              <label>
+                Your name
+                <input
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your full name"
+                  minLength={2}
+                  maxLength={80}
+                  required
+                  value={formData.name}
+                  onChange={(event) =>
+                    setFormData({ ...formData, name: event.target.value })
+                  }
+                />
+              </label>
+
+              <label>
+                Email address
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  maxLength={254}
+                  required
+                  value={formData.email}
+                  onChange={(event) =>
+                    setFormData({ ...formData, email: event.target.value })
+                  }
+                />
+              </label>
+            </div>
+
+            <label>
+              Subject
+              <input
+                type="text"
+                name="subject"
+                placeholder="What's this about?"
+                minLength={3}
+                maxLength={120}
+                required
+                value={formData.subject}
+                onChange={(event) =>
+                  setFormData({ ...formData, subject: event.target.value })
+                }
+              />
+            </label>
+
+            <label>
+              Your message
+              <textarea
+                name="message"
+                placeholder="Tell me a little about what you have in mind..."
+                minLength={10}
+                maxLength={3000}
+                rows={6}
+                required
+                value={formData.message}
+                onChange={(event) =>
+                  setFormData({ ...formData, message: event.target.value })
+                }
+              />
+            </label>
+
+            <div className="contact-honeypot" aria-hidden="true">
+              <label htmlFor="contact-website">
+                Leave this field empty
+              </label>
+              <input
+                id="contact-website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={formData.website}
+                onChange={(event) =>
+                  setFormData({ ...formData, website: event.target.value })
+                }
+              />
+            </div>
+
+            <button
+              className="contact-submit-button"
+              type="submit"
+              disabled={submissionStatus === 'loading'}
+            >
+              {submissionStatus === 'loading'
+                ? 'Sending message...'
+                : 'Send message'}
+            </button>
+
+            <p
+              className={`contact-form-feedback ${submissionStatus}`}
+              role="status"
+              aria-live="polite"
+            >
+              {feedback}
+            </p>
+          </form>
         </div>
 
         <footer className="contact-footer">

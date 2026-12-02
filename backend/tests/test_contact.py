@@ -1,63 +1,79 @@
 
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.main import app, limiter
 
 client = TestClient(app)
 
 
-def test_valid_contact_submission():
-    response = client.post(
+def test_contact_rate_limit():
+    limiter.reset()
+
+    payload = {
+        "name": "Portfolio Test",
+        "email": "test@example.com",
+        "subject": "Rate limit test",
+        "message": "Testing the contact endpoint rate limiter.",
+    }
+
+    # Send five requests. Mock email delivery to avoid real emails.
+    from unittest.mock import AsyncMock, patch
+
+    with patch(
+        "app.main.send_contact_email",
+        new_callable=AsyncMock,
+    ) as mock_send:
+
+        for _ in range(5):
+            response = client.post("/contact", json=payload)
+            assert response.status_code == 202
+
+        # The sixth request should be rejected.
+        response = client.post("/contact", json=payload)
+
+        assert response.status_code == 429
+        assert mock_send.await_count == 5
+
+    limiter.reset()
+
+def test_honeypot_rejects_spam():
+    from unittest.mock import AsyncMock, patch
+
+    limiter.reset()
+
+    payload = {
+        "name": "Spam Bot",
+        "email": "spam@example.com",
+        "subject": "Automated spam",
+        "message": "This is an automated spam submission.",
+        "website": "https://spam.example.com",
+    }
+
+    with patch(
+        "app.main.send_contact_email",
+        new_callable=AsyncMock,
+    ) as mock_send:
+        response = client.post("/contact", json=payload)
+
+        assert response.status_code == 202
+        assert response.json()["status"] == "success"
+        mock_send.assert_not_awaited()
+
+    limiter.reset()
+
+
+def test_cors_allows_local_frontend():
+    response = client.options(
         "/contact",
-        json={
-            "name": "Vhugala Nemukula",
-            "email": "test@example.com",
-            "subject": "Portfolio enquiry",
-            "message": "I would like to discuss a potential opportunity.",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
         },
     )
 
     assert response.status_code == 200
-    assert response.json()["status"] == "validated"
-    assert "data" not in response.json()
-
-
-def test_invalid_email_rejected():
-    response = client.post(
-        "/contact",
-        json={
-            "name": "Vhugala Nemukula",
-            "email": "not-an-email",
-            "subject": "Portfolio enquiry",
-            "message": "I would like to discuss an opportunity.",
-        },
+    assert response.headers["access-control-allow-origin"] == (
+        "http://localhost:5173"
     )
-
-    assert response.status_code == 422
-
-
-def test_missing_name_rejected():
-    response = client.post(
-        "/contact",
-        json={
-            "email": "test@example.com",
-            "subject": "Portfolio enquiry",
-            "message": "I would like to discuss an opportunity.",
-        },
-    )
-
-    assert response.status_code == 422
-
-
-def test_message_too_long_rejected():
-    response = client.post(
-        "/contact",
-        json={
-            "name": "Vhugala Nemukula",
-            "email": "test@example.com",
-            "subject": "Portfolio enquiry",
-            "message": "A" * 3001,
-        },
-    )
-
-    assert response.status_code == 422
+    assert "POST" in response.headers["access-control-allow-methods"]

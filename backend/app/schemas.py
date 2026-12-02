@@ -22,3 +22,9 @@ class ContactMessage(BaseModel):
         min_length=10,
         max_length=3000,
     )
+
+    website: str = Field(
+        default="",
+        max_length=200,
+        description="Hidden honeypot field used for spam detection",
+    )
