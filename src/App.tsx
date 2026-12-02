@@ -1,7 +1,8 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import './App.css'
-import HeroGlobe from './components/hero/HeroGlobe'
+
+const HeroGlobe = lazy(() => import('./components/hero/HeroGlobe'))
 import AcademicJourney from './components/journey/AcademicJourney'
 import Projects from './components/projects/Projects'
 import Resume from './components/resume/Resume'
@@ -10,24 +11,39 @@ import Contact from './components/contact/Contact'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-
   const [activeSection, setActiveSection] = useState('home')
+  const [globeReady, setGlobeReady] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
 
   useEffect(() => {
+  const timer = window.setTimeout(() => {
+    setGlobeReady(true)
+  }, 1200)
+
+  return () => window.clearTimeout(timer)
+}, [])
+
+
+useEffect(() => {
   const sections = document.querySelectorAll('section[id]')
 
   const observer = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id)
-        }
-      })
+      const visibleSections = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort(
+          (a, b) =>
+            a.boundingClientRect.top - b.boundingClientRect.top
+        )
+
+      if (visibleSections.length > 0) {
+        setActiveSection(visibleSections[0].target.id)
+      }
     },
     {
-      rootMargin: '-25% 0px -60% 0px',
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0,
     }
   )
 
@@ -35,6 +51,7 @@ function App() {
 
   return () => observer.disconnect()
 }, [])
+
 
   return (
     <main className="portfolio">
@@ -55,7 +72,8 @@ function App() {
           {menuOpen ? '✕' : '☰'}
         </button>
 
-        <div
+
+<div
   id="primary-navigation"
   className={`nav-links ${menuOpen ? 'is-open' : ''}`}
 >
@@ -83,7 +101,7 @@ function App() {
     Projects
   </a>
 
-    <a
+  <a
     href="#resume"
     onClick={closeMenu}
     className={activeSection === 'resume' ? 'active' : ''}
@@ -100,18 +118,22 @@ function App() {
   </a>
 
   <a
-    href="#contact"
-    onClick={closeMenu}
-    className="mobile-contact-link"
-  >
-    Let's Connect ↗
-  </a>
+  href="#contact"
+  onClick={closeMenu}
+  className={`mobile-contact-link ${activeSection === 'contact' ? 'active' : ''}`}
+>
+  Let's Connect ↗
+</a>
 </div>
 
-        <a href="#contact" className="nav-contact">
-          Let's Connect <span>↗</span>
-        </a>
-      </nav>
+<a
+  href="#contact"
+  className={`nav-contact ${activeSection === 'contact' ? 'active' : ''}`}
+>
+  Let's Connect <span>↗</span>
+</a>
+
+ </nav>
 
       {/* Hero */}
       <section className="hero" id="home">
@@ -151,7 +173,19 @@ function App() {
           </div>
         </div>
 
-        <HeroGlobe />
+        {globeReady ? (
+  <Suspense
+    fallback={
+      <div className="globe-loading" aria-label="Loading 3D globe">
+        Loading 3D experience...
+      </div>
+    }
+  >
+    <HeroGlobe />
+  </Suspense>
+) : (
+  <div className="globe-loading" aria-hidden="true" />
+)}
       </section>
 
 

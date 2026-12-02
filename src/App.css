@@ -114,6 +114,11 @@ a {
   border-radius: 5px;
 }
 
+.nav-contact.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .nav-contact span {
   color: var(--accent);
   margin-left: 8px;
@@ -123,6 +128,8 @@ a {
 
 .mobile-menu-toggle {
   display: none;
+  min-width: 44px;
+  min-height: 44px;
   background: transparent;
   border: 1px solid rgba(22, 189, 244, 0.35);
   border-radius: 5px;
@@ -144,7 +151,9 @@ a {
   outline-offset: 5px;
 }
 
-/* Hero section */
+/* ========================================
+   HERO SECTION
+======================================== */
 
 .hero {
   max-width: 1400px;
@@ -153,9 +162,15 @@ a {
   padding: 90px 7%;
 
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 30px;
+}
+
+.hero-content,
+.globe-container {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero-content {
@@ -198,6 +213,7 @@ a {
   font-size: clamp(55px, 7vw, 94px);
   line-height: 1.05;
   letter-spacing: -5px;
+  overflow-wrap: anywhere;
 }
 
 .hero-description {
@@ -212,6 +228,7 @@ a {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   margin-top: 35px;
 }
@@ -251,6 +268,7 @@ a {
 
 .hero-location {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 
@@ -276,6 +294,12 @@ a {
   justify-content: center;
   align-items: center;
 
+  width: 100%;
+  height: 450px;
+  min-height: 350px;
+}
+
+.globe-loading {
   width: 100%;
   height: 450px;
   min-height: 350px;
@@ -390,93 +414,6 @@ section[id] {
   scroll-margin-top: 100px;
 }
 
-/* Mobile responsive layout */
-
-@media (max-width: 800px) {
-  .navbar {
-    height: 75px;
-    padding: 0 7%;
-  }
-
-  .mobile-menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-
-    flex-direction: column;
-    gap: 0;
-
-    padding: 12px 7% 20px;
-    background: rgba(8, 13, 24, 0.98);
-    border-bottom: 1px solid rgba(22, 189, 244, 0.2);
-  }
-
-  .nav-links.is-open {
-    display: flex;
-  }
-
-  .nav-links a {
-    padding: 15px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    font-size: 14px;
-  }
-
-  .mobile-contact-link {
-    display: block;
-    color: var(--accent) !important;
-  }
-
-  .nav-contact {
-    display: none;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 65px;
-    text-align: center;
-  }
-
-  .hero h1 {
-    letter-spacing: -3px;
-  }
-
-  .hero-description {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-actions,
-  .hero-location {
-    justify-content: center;
-  }
-
-  .globe-container {
-    min-height: 350px;
-  }
-
-  .availability {
-    margin-bottom: 30px;
-  }
-}
-
-/* Reduced motion accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
 /* ========================================
    ABOUT SECTION
 ======================================== */
@@ -588,23 +525,104 @@ section[id] {
   line-height: 1.7;
 }
 
-/* About section responsive layout */
+/* ========================================
+   RESPONSIVE NAVIGATION AND HERO
+======================================== */
 
 @media (max-width: 800px) {
+  .navbar {
+    height: 75px;
+    padding: 0 7%;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    flex-direction: column;
+    gap: 0;
+
+    padding: 12px 7% 20px;
+    background: rgba(8, 13, 24, 0.98);
+    border-bottom: 1px solid rgba(22, 189, 244, 0.2);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 14px;
+  }
+
+  .mobile-contact-link {
+    display: block;
+    color: var(--accent) !important;
+  }
+
+  .nav-contact {
+    display: none;
+  }
+
+  /* Mobile hero */
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 65px 7%;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .hero-content,
+  .globe-container {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+    font-size: clamp(45px, 10vw, 70px);
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions,
+  .hero-location {
+    justify-content: center;
+  }
+
+  .globe-container {
+    min-height: 350px;
+  }
+
+  .availability {
+    margin-bottom: 30px;
+  }
+
+  /* Mobile About */
+
   .about-section {
     padding: 85px 7%;
   }
 
   .about-heading h2 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(38px, 5vw, 62px);
-  letter-spacing: -2px;
-  margin-bottom: 65px;
-  text-align: left;
-}
+    text-align: left;
+  }
 
   .about-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
@@ -614,15 +632,63 @@ section[id] {
   }
 
   .about-details {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 35px 20px;
     margin-top: 65px;
   }
 }
 
+/* Smaller mobile screens */
+
 @media (max-width: 420px) {
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 11vw, 55px);
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    padding: 13px 16px;
+    font-size: 12px;
+  }
+
+  .globe-container {
+    min-height: 300px;
+    height: 350px;
+  }
+
+  .globe-loading {
+  min-height: 300px;
+  height: 350px;
+}
+
   .about-details {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
