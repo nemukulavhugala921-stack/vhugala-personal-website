@@ -74,7 +74,7 @@ const projects = [
       'Built a sequence-to-sequence LSTM architecture from scratch, including custom LSTM cells and dot-product attention. Trained on over 100,000 CMU Pronouncing Dictionary examples, achieving approximately 56% word-level accuracy.',
   },
   {
-    name: 'Matchpoint – Sports Analytics Application',
+    name: 'MatchPoint – Tennis Player Statistics Tracker',
     technology: 'Full-Stack · Software Engineering',
     description:
       'Contributed to a sports analytics application designed to help coaches understand player and match performance through statistics dashboards.',
@@ -106,7 +106,7 @@ function Resume() {
               ASPIRING SOFTWARE ENGINEER
             </span>
 
-            <h3>Vhugala Nemukula</h3>
+            <h3>Nemukula Vhugala</h3>
 
             <p>
               Computer Science and Computer Engineering student at the
@@ -180,9 +180,6 @@ function Resume() {
               <span className="resume-card-period">2024 – Present</span>
               <h4>University of Cape Town</h4>
               <p>BSc Computer Science and Computer Engineering</p>
-              <span className="resume-education-average">
-                Current average: 68%
-              </span>
             </div>
             <GraduationCap size={38} aria-hidden="true" />
           </article>

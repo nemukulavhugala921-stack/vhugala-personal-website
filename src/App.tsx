@@ -138,17 +138,12 @@ useEffect(() => {
       {/* Hero */}
       <section className="hero" id="home">
         <div className="hero-content">
-          <div className="availability">
-            <span className="status-dot" />
-            COMPUTER SCIENCE & ENGINEERING
-          </div>
-
           <p className="eyebrow">HELLO, I'M</p>
 
           <h1>
-            Vhugala
+            Nemukula
             <br />
-            <span>Nemukula.</span>
+            <span>Vhugala.</span>
           </h1>
 
           <p className="hero-description">
@@ -229,15 +224,11 @@ useEffect(() => {
             <div className="about-image-wrapper">
               <img
                 src="/images/profile.jpeg"
-                alt="Vhugala Nemukula at a formal event"
+                alt="Nemukula Vhugala at a formal event"
                 className="about-image"
                 loading="lazy"
               />
 
-              <div className="image-caption">
-                <span className="status-dot" />
-                <span>BEYOND THE CODE</span>
-              </div>
             </div>
 
           </div>
