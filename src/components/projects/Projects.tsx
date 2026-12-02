@@ -6,6 +6,8 @@ import {
   Cpu,
   Network,
   Workflow,
+  BrainCircuit,
+  ChartNoAxesCombined,
 } from 'lucide-react'
 import './Projects.css'
 
@@ -23,6 +25,7 @@ function Projects() {
           </p>
         </div>
 
+        {/* FEATURED PROJECT */}
         <article className="featured-project">
           <div className="project-topline">
             <span className="project-number">01 — FEATURED PROJECT</span>
@@ -64,7 +67,10 @@ function Projects() {
               </a>
             </div>
 
-            <div className="project-visual" aria-label="Project technology overview">
+            <div
+              className="project-visual"
+              aria-label="Project technology overview"
+            >
               <div className="visual-orbit orbit-outer" />
               <div className="visual-orbit orbit-inner" />
 
@@ -164,8 +170,158 @@ function Projects() {
           </div>
         </article>
 
+        {/* ADDITIONAL PROJECTS */}
+        <div className="project-collection-heading">
+          <p className="section-label">MORE ENGINEERING WORK</p>
+          <h3>Different problems. Different tools.</h3>
+        </div>
+
+        <div className="project-collection">
+          {/* MATCHPOINT */}
+          <article className="project-card project-card-matchpoint">
+            <div className="project-card-topline">
+              <span className="project-card-icon">
+                <ChartNoAxesCombined size={22} aria-hidden="true" />
+              </span>
+              <span className="project-card-kind">CAPSTONE PROJECT</span>
+            </div>
+
+            <p className="project-category">
+              FULL-STACK DEVELOPMENT / SPORTS ANALYTICS
+            </p>
+
+            <h3>MatchPoint — Tennis Player Statistics Tracker</h3>
+
+            <p className="project-card-summary">
+              A tennis player statistics tracker designed to help coaches
+              understand match performance through structured statistics,
+              visual analytics and match-level insights.
+            </p>
+
+            <div className="project-tags" aria-label="Technologies used">
+              <span>React</span>
+              <span>TypeScript</span>
+              <span>FastAPI</span>
+              <span>Supabase</span>
+              <span>Data Visualisation</span>
+            </div>
+
+            <div className="project-card-details">
+              <span className="contribution-label">MY CONTRIBUTIONS</span>
+              <ul>
+                <li>
+                  Designed and implemented the player analytics dashboard
+                </li>
+                <li>Developed the core tennis statistics engine</li>
+                <li>
+                  Implemented match history and performance tracking
+                </li>
+                <li>Built PDF player performance report generation</li>
+                <li>Contributed to the initial database architecture</li>
+              </ul>
+            </div>
+          </article>
+
+          {/* TCP / UDP CHAT APPLICATION */}
+          <article className="project-card project-card-network">
+            <div className="project-card-topline">
+              <span className="project-card-icon">
+                <Network size={22} aria-hidden="true" />
+              </span>
+              <span className="project-card-kind">NETWORKING</span>
+            </div>
+
+            <p className="project-category">
+              COMPUTER NETWORKS / CLIENT–SERVER
+            </p>
+
+            <h3>TCP/UDP Chat Application</h3>
+
+            <p className="project-card-summary">
+              A multi-client chat application built with Python sockets
+              and a hybrid client-server and peer-to-peer architecture,
+              combining reliable TCP communication with UDP media transfers.
+            </p>
+
+            <div className="project-tags" aria-label="Technologies used">
+              <span>Python</span>
+              <span>TCP</span>
+              <span>UDP</span>
+              <span>Sockets</span>
+              <span>Concurrency</span>
+              <span>Wireshark</span>
+            </div>
+
+            <div className="project-card-details">
+              <span className="contribution-label">MY CONTRIBUTIONS</span>
+              <ul>
+                <li>
+                  Implemented TCP-based messaging and peer-to-peer document transfers
+                </li>
+                <li>
+                  Developed UDP media transfer using packet chunking and reconstruction
+                </li>
+                <li>
+                  Worked on concurrent communication using multithreading
+                </li>
+                <li>
+                  Contributed to the JSON-based application-layer protocol
+                </li>
+                <li>Analysed network traffic using Wireshark</li>
+              </ul>
+            </div>
+          </article>
+
+          {/* LSTM ENCODER-DECODER */}
+          <article className="project-card project-card-ml">
+            <div className="project-card-topline">
+              <span className="project-card-icon">
+                <BrainCircuit size={22} aria-hidden="true" />
+              </span>
+              <span className="project-card-kind">MACHINE LEARNING</span>
+            </div>
+
+            <p className="project-category">
+              DEEP LEARNING / SEQUENCE MODELLING
+            </p>
+
+            <h3>LSTM Encoder–Decoder with Attention</h3>
+
+            <p className="project-card-summary">
+              A grapheme-to-phoneme sequence-to-sequence model implemented
+              from scratch in PyTorch, using custom LSTM components and
+              dot-product attention.
+            </p>
+
+            <div className="project-tags" aria-label="Technologies used">
+              <span>Python</span>
+              <span>PyTorch</span>
+              <span>LSTM</span>
+              <span>Attention</span>
+              <span>CMU Dictionary</span>
+            </div>
+
+            <div className="project-card-details">
+              <span className="contribution-label">
+                RESULTS & ENGINEERING
+              </span>
+              <ul>
+                <li>Trained on 100,000+ pronunciation examples</li>
+                <li>Custom encoder, decoder and LSTM cells</li>
+                <li>Approximately 56% word-level accuracy</li>
+              </ul>
+
+              <p className="project-no-repo">
+                Academic project · No public GitHub repository
+              </p>
+            </div>
+          </article>
+        </div>
+
         <p className="projects-note">
-          More projects and experiments will be added as I continue building.
+          Selected academic and capstone work, alongside independent
+          engineering contributions. More projects and experiments
+          will be added as I continue building.
         </p>
       </div>
     </section>
