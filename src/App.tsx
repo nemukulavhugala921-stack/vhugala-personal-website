@@ -1,8 +1,6 @@
 
-import { useEffect, useState, lazy, Suspense } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
-
-const HeroGlobe = lazy(() => import('./components/hero/HeroGlobe'))
 import AcademicJourney from './components/journey/AcademicJourney'
 import Projects from './components/projects/Projects'
 import Resume from './components/resume/Resume'
@@ -12,17 +10,11 @@ import Contact from './components/contact/Contact'
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
-  const [globeReady, setGlobeReady] = useState(false)
+
 
   const closeMenu = () => setMenuOpen(false)
 
-  useEffect(() => {
-  const timer = window.setTimeout(() => {
-    setGlobeReady(true)
-  }, 1200)
-
-  return () => window.clearTimeout(timer)
-}, [])
+  
 
 
 useEffect(() => {
@@ -168,19 +160,6 @@ useEffect(() => {
           </div>
         </div>
 
-        {globeReady ? (
-  <Suspense
-    fallback={
-      <div className="globe-loading" aria-label="Loading 3D globe">
-        Loading 3D experience...
-      </div>
-    }
-  >
-    <HeroGlobe />
-  </Suspense>
-) : (
-  <div className="globe-loading" aria-hidden="true" />
-)}
       </section>
 
 
