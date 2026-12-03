@@ -175,16 +175,7 @@ function Resume() {
             <h3>Education</h3>
           </div>
 
-          <article className="resume-education-card">
-            <div>
-              <span className="resume-card-period">2024 – Present</span>
-              <h4>University of Cape Town</h4>
-              <p>BSc Computer Science and Computer Engineering</p>
-            </div>
-            <GraduationCap size={38} aria-hidden="true" />
-          </article>
-
-          <article className="resume-education-card">
+                    <article className="resume-education-card">
             <div>
               <span className="resume-card-period">2019 – 2023</span>
               <h4>Thohoyandou Secondary School</h4>
@@ -195,6 +186,17 @@ function Resume() {
             </div>
             <GraduationCap size={38} aria-hidden="true" />
           </article>
+
+          <article className="resume-education-card">
+            <div>
+              <span className="resume-card-period">2024 – Present</span>
+              <h4>University of Cape Town</h4>
+              <p>BSc Computer Science and Computer Engineering</p>
+            </div>
+            <GraduationCap size={38} aria-hidden="true" />
+          </article>
+
+          
         </div>
 
         <div className="resume-section-block">
