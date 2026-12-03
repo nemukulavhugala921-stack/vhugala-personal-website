@@ -380,6 +380,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   min-width: 0;
   padding: 26px;
   overflow: hidden;
@@ -464,8 +465,8 @@
 }
 
 .project-card-details {
-  margin-top: 24px;
-  padding-top: 22px;
+  margin-top: auto;
+  padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
@@ -481,22 +482,37 @@
 
 .project-card-details li {
   padding-left: 3px;
-  margin-bottom: 9px;
+  margin-bottom: 7px;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .project-card-details li::marker {
   color: var(--accent);
 }
 
-.project-no-repo {
+.project-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin-top: 15px;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-github-link:hover {
+  color: var(--accent);
+}
+
+.project-github-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 /* Individual card accents */

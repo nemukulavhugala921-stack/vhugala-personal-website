@@ -251,16 +251,23 @@ function Projects() {
 
             <div className="project-card-details">
               <span className="contribution-label">MY CONTRIBUTIONS</span>
+
               <ul>
                 <li>
-                  Designed and implemented the player analytics dashboard
+                  Led development of the player analytics dashboard
                 </li>
-                <li>Developed the core tennis statistics engine</li>
                 <li>
-                  Implemented match history and performance tracking
+                  Designed and implemented the core tennis statistics engine
                 </li>
-                <li>Built PDF player performance report generation</li>
-                <li>Contributed to the initial database architecture</li>
+                <li>
+                  Built match history and player performance tracking
+                </li>
+                <li>
+                  Implemented PDF player performance report generation
+                </li>
+                <li>
+                  Contributed to the initial database architecture and data model
+                </li>
               </ul>
             </div>
           </article>
@@ -296,7 +303,7 @@ function Projects() {
             </div>
 
             <div className="project-card-details">
-              <span className="contribution-label">MY CONTRIBUTIONS</span>
+              <span className="contribution-label">PROJECT ENGINEERING</span>
               <ul>
                 <li>
                   Implemented TCP-based messaging and peer-to-peer document transfers
@@ -305,12 +312,14 @@ function Projects() {
                   Developed UDP media transfer using packet chunking and reconstruction
                 </li>
                 <li>
-                  Worked on concurrent communication using multithreading
+                  Applied multithreading for concurrent client communication
                 </li>
                 <li>
                   Contributed to the JSON-based application-layer protocol
                 </li>
-                <li>Analysed network traffic using Wireshark</li>
+                <li>
+                  Used Wireshark to analyse network traffic
+                </li>
               </ul>
             </div>
           </article>
@@ -345,19 +354,39 @@ function Projects() {
             </div>
 
             <div className="project-card-details">
-              <span className="contribution-label">
-                RESULTS & ENGINEERING
-              </span>
-              <ul>
-                <li>Trained on 100,000+ pronunciation examples</li>
-                <li>Custom encoder, decoder and LSTM cells</li>
-                <li>Approximately 56% word-level accuracy</li>
-              </ul>
+            <span className="contribution-label">
+              IMPLEMENTATION & RESULTS
+            </span>
 
-              <p className="project-no-repo">
-                Academic project · No public GitHub repository
-              </p>
-            </div>
+            <ul>
+              <li>
+                Implemented custom LSTM cells, encoder and decoder from scratch
+              </li>
+              <li>
+                Developed and compared three encoder–decoder architectures
+              </li>
+              <li>
+                Implemented dot-product attention for dynamic context generation
+              </li>
+              <li>
+                Achieved 58.14% test word accuracy with the attention model
+              </li>
+              <li>
+                Achieved a test Phoneme Error Rate of 0.1230
+              </li>
+            </ul>
+
+            <a
+              className="project-github-link"
+              href="https://github.com/nemukulavhugala921-stack/g2p-lstm-attention"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View LSTM Encoder-Decoder project on GitHub"
+            >
+              <Code2 size={16} aria-hidden="true" />
+              View on GitHub
+            </a>
+          </div>
           </article>
         </div>
 
