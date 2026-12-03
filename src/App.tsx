@@ -6,6 +6,7 @@ import Projects from './components/projects/Projects'
 import Resume from './components/resume/Resume'
 import Knowledge from './components/knowledge/Knowledge'
 import Contact from './components/contact/Contact'
+import DeveloperTerminal from './components/hero/DeveloperTerminal'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -139,8 +140,10 @@ useEffect(() => {
           </h1>
 
           <p className="hero-description">
-            I explore technology, engineer solutions and
-            turn ideas into reality.
+            Computer Science and Computer Engineering student at the
+            University of Cape Town, passionate about software engineering,
+            systems development and building technology that solves
+            real-world problems.
           </p>
 
           <div className="hero-actions">
@@ -158,6 +161,10 @@ useEffect(() => {
             <span className="location-divider">/</span>
             University of Cape Town
           </div>
+        </div>
+
+        <div className="hero-visual">
+          <DeveloperTerminal />
         </div>
 
       </section>
