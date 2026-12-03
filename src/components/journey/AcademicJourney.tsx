@@ -77,9 +77,8 @@ const chapters: Chapter[] = [
       'High school was a period of discipline, consistency and academic growth. I worked hard to make the most of every opportunity, culminating in a matric year that remains one of my proudest academic milestones.',
     highlights: [
       'Completed matric in 2023.',
-      'Finished third in my class.',
       'Ranked among the top 15 students in the Vhembe East District in the final examinations.',
-      'Achieved a final average of 92%.',
+     
     ],
     reflection:
       'A chapter that taught me the value of consistency and hard work.',
@@ -100,8 +99,8 @@ const chapters: Chapter[] = [
         category: 'Academics',
         icon: BookOpen,
         items: [
-          'Completed a BSc in Computer Science and Computer Engineering.',
-          'Served as a second-year Computer Science tutor during my third year.',
+          'Pursuing a BSc in Computer Science and Computer Engineering.',
+          'Tutor for CSC2001F and CSC2002S under the UCT Computer Science Department.',
         ],
       },
       {
@@ -110,7 +109,7 @@ const chapters: Chapter[] = [
         items: [
           'First year: Floor Representative.',
           'Second year: Mentor.',
-          'Third year: Senior Mentor and Floor Representative Coordinator.',
+          'Third year: Senior Mentor (Floor Representative Coordinator).',
         ],
       },
       {
@@ -158,7 +157,10 @@ function AcademicJourney() {
 
       <div className="journey-timeline">
         {chapters.map((chapter) => (
-          <article className="journey-chapter" key={chapter.id}>
+          <article
+            className={`journey-chapter journey-chapter--${chapter.type}`}
+            key={chapter.id}
+          >
             <div className="timeline-marker">
               <span>{chapter.number}</span>
             </div>
@@ -179,26 +181,48 @@ function AcademicJourney() {
                 </p>
 
                 {chapter.type === 'university' ? (
-  <div className="university-highlights">
-    {chapter.highlights.map((group) => {
-      const Icon = group.icon
+              <div className="university-highlights">
+                {chapter.highlights.map((group) => {
+                  const Icon = group.icon
 
-      return (
-        <div className="highlight-group" key={group.category}>
-          <h4>
-            <Icon size={17} aria-hidden="true" />
-            {group.category}
-          </h4>
+                  return (
+                    <div
+                      className={`highlight-group ${
+                      group.category === 'Kopano Residence leadership'
+                        ? 'highlight-group--leadership'
+                        : group.category === 'Academics'
+                          ? 'highlight-group--academics'
+                          : ''
+                    }`}
+                      key={group.category}
+                    >
+                      <h4>
+                        <Icon size={17} aria-hidden="true" />
+                        {group.category}
+                      </h4>
 
-          <ul>
-            {group.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      )
-    })}
-  </div>
+                      {group.category === 'Kopano Residence leadership' ? (
+                        <div className="leadership-progression">
+                          {group.items.map((item, index) => (
+                            <div className="leadership-stage" key={item}>
+                              <span className="leadership-year">
+                                0{index + 1}
+                              </span>
+                              <p>{item}</p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <ul>
+                          {group.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
 ) : (
                   <div className="chapter-achievements">
                     <h4>
@@ -210,6 +234,22 @@ function AcademicJourney() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+                  </div>
+                )}
+
+                {chapter.type === 'high-school' && (
+                  <div className="matric-highlight">
+                    <div className="matric-score">
+                      <span className="matric-percentage">92%</span>
+                      <span className="matric-label">FINAL MATRIC AVERAGE</span>
+                    </div>
+
+                    <div className="matric-divider" />
+
+                    <div className="matric-ranking">
+                      <span className="matric-rank">3rd</span>
+                      <span className="matric-label">IN MY CLASS</span>
+                    </div>
                   </div>
                 )}
 
