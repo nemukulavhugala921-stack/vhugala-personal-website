@@ -170,85 +170,92 @@ useEffect(() => {
       </section>
 
 
-      {/* About Section */}
-      <section id="about" className="about-section">
-        <div className="about-container">
+{/* About Section */}
+<section id="about" className="about-section">
+  <div className="about-container">
 
-          <div className="about-heading">
-            <p className="section-label">01 / ABOUT ME</p>
-            <h2>A little about me.</h2>
-          </div>
+    <div className="about-heading">
+      <p className="section-label">01 / ABOUT ME</p>
+      <h2>A little about me.</h2>
+    </div>
 
-          <div className="about-content">
+    <div className="about-content">
 
-            <div className="about-text">
-              <h3>
-                Curious by nature.
-                <span> Engineer by mindset.</span>
-              </h3>
+      <div className="about-text">
+        <h3>
+          Curious by nature.
+          <span> Engineer by mindset.</span>
+        </h3>
 
-              <p>
-                I'm a third-year Computer Science and Computer Engineering
-                student at the University of Cape Town, passionate about
-                exploring technology and building solutions that solve
-                meaningful problems.
-              </p>
+        <p>
+          I'm Nemukula Vhugala, a Computer Science and Computer
+          Engineering student at UCT, originally from Fondwe, Limpopo.
+        </p>
 
-              <p>
-                Beyond coding, I enjoy mentoring others, sharing the
-                knowledge I have gained, and continuously learning new
-                things.
-              </p>
+        <p>
+          I'm someone who enjoys figuring out how things work,
+          taking on challenges and turning ideas into something real.
+          Technology gives me the opportunity to do exactly that,
+          and I'm always looking for something new to learn or build.
+        </p>
 
-              <p>
-                Outside the world of technology, you'll find me watching
-                or playing football, or enjoying video games such as
-                Football Manager 27 and eFootball 27.
-              </p>
-            </div>
+        <p>
+          I also enjoy sharing what I know, helping others grow
+          and being part of communities where people support one another.
+        </p>
 
-            <div className="about-image-wrapper">
-              <img
-                src="/images/profile.jpeg"
-                alt="Nemukula Vhugala at a formal event"
-                className="about-image"
-                loading="lazy"
-              />
+        <p>
+          When I'm away from my laptop, you'll probably find me
+          following football or playing Football Manager and eFootball.
+        </p>
 
-            </div>
+        <p className="about-closing">
+          Still learning. Always curious. Never standing still.
+        </p>
+      </div>
 
-          </div>
+      <div className="about-image-wrapper">
+        <img
+          src="/images/profile.jpeg"
+          alt="Nemukula Vhugala at a formal event"
+          className="about-image"
+          loading="lazy"
+        />
+      </div>
 
-          <div className="about-details">
+    </div>
 
-            <div className="about-detail">
-              <span>EDUCATION</span>
-              <h4>University of Cape Town</h4>
-              <p>BSc Computer Science and Computer Engineering</p>
-            </div>
+    <div className="about-details">
 
-            <div className="about-detail">
-              <span>COMMUNITY</span>
-              <h4>Mentoring & Tutoring</h4>
-              <p>Supporting others through learning and leadership</p>
-            </div>
+      <div className="about-detail">
+        <span>EDUCATION</span>
+        <h4>University of Cape Town</h4>
+        <p>BSc Computer Science and Computer Engineering</p>
+      </div>
 
-            <div className="about-detail">
-              <span>INTERESTS</span>
-              <h4>Technology & Engineering</h4>
-              <p>Building, experimenting and solving problems</p>
-            </div>
+      <div className="about-detail">
+        <span>COMMUNITY</span>
+        <h4>Mentoring & Tutoring</h4>
+        <p>Supporting others through learning and leadership</p>
+      </div>
 
-            <div className="about-detail">
-              <span>OUTSIDE TECHNOLOGY</span>
-              <h4>Football & Gaming</h4>
-              <p>Football, Football Manager and eFootball</p>
-            </div>
+      <div className="about-detail">
+        <span>TECHNICAL INTERESTS</span>
+        <h4>Software & Engineering</h4>
+        <p>Software development, systems and machine learning</p>
+      </div>
 
-          </div>
+      <div className="about-detail">
+        <span>OUTSIDE TECHNOLOGY</span>
+        <h4>Football & Gaming</h4>
+        <p>Football, Football Manager and eFootball</p>
+      </div>
 
-        </div>
-      </section>
+    </div>
+
+  </div>
+</section>
+
 
       <AcademicJourney />
 

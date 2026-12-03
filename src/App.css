@@ -342,14 +342,15 @@ section[id] {
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(38px, 5vw, 62px);
   letter-spacing: -2px;
-  margin-bottom: 65px;
+  margin-bottom: 45px;
+  text-align: left;
 }
 
 .about-content {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr 0.85fr;
   align-items: center;
-  gap: 80px;
+  gap: 65px;
 }
 
 .about-text h3 {
@@ -372,9 +373,16 @@ section[id] {
   text-align: left;
 }
 
+.about-text .about-closing {
+  margin-top: 28px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
 .about-image-wrapper {
   position: relative;
-  max-width: 430px;
+  max-width: 480px;
   width: 100%;
   justify-self: end;
 }
