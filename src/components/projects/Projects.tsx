@@ -68,37 +68,80 @@ function Projects() {
             </div>
 
             <div
-              className="project-visual"
-              aria-label="Project technology overview"
+              className="project-visual architecture-diagram"
+              role="img"
+              aria-label="System architecture showing the Python GUI and serial driver communicating with the authoritative STM32 game server, which contains the game logic, protocol and hardware drivers."
             >
-              <div className="visual-orbit orbit-outer" />
-              <div className="visual-orbit orbit-inner" />
+              <div className="architecture-client">
+                <span className="architecture-label">PC CLIENT</span>
+                <h4>Python Application</h4>
 
-              <div className="visual-core">
-                <Cpu size={42} strokeWidth={1.2} aria-hidden="true" />
-                <span>STM32</span>
+                <div className="architecture-module">
+                  <Code2 size={17} aria-hidden="true" />
+                  <div>
+                    <strong>Tkinter GUI</strong>
+                    <span>Input & board rendering</span>
+                  </div>
+                </div>
+
+                <div className="architecture-module">
+                  <Network size={17} aria-hidden="true" />
+                  <div>
+                    <strong>Serial Driver</strong>
+                    <span>PySerial & frame handling</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="visual-node node-firmware">
-                <Code2 size={18} aria-hidden="true" />
-                <span>Firmware</span>
+              <div className="architecture-connection">
+                <span>USART1 · 115200 BAUD</span>
+                <div className="connection-arrows">
+                  <span>←</span>
+                  <span>→</span>
+                </div>
+                <span>VIRTUAL COM PORT</span>
               </div>
 
-              <div className="visual-node node-communication">
-                <Network size={18} aria-hidden="true" />
-                <span>Serial</span>
+              <div className="architecture-server">
+                <div className="architecture-server-heading">
+                  <Cpu size={25} aria-hidden="true" />
+                  <div>
+                    <span className="architecture-label">AUTHORITATIVE SERVER</span>
+                    <h4>STM32F051</h4>
+                  </div>
+                </div>
+
+                <div className="architecture-module">
+                  <Workflow size={17} aria-hidden="true" />
+                  <div>
+                    <strong>Game Logic · game.c</strong>
+                    <span>FSM, rules & board state</span>
+                  </div>
+                </div>
+
+                <div className="architecture-module">
+                  <Network size={17} aria-hidden="true" />
+                  <div>
+                    <strong>Protocol · protocol.c</strong>
+                    <span>UART receiver & ring buffer</span>
+                  </div>
+                </div>
+
+                <div className="architecture-module">
+                  <Cpu size={17} aria-hidden="true" />
+                  <div>
+                    <strong>Hardware · hardware.c</strong>
+                    <span>GPIO, LEDs & button</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="visual-node node-logic">
-                <Workflow size={18} aria-hidden="true" />
-                <span>Game logic</span>
-              </div>
-
-              <span className="visual-caption">
-                EMBEDDED SYSTEM ARCHITECTURE
+              <span className="architecture-caption">
+                THREE-LAYER CLIENT–SERVER ARCHITECTURE
               </span>
             </div>
           </div>
+          
 
           <div className="project-contribution">
             <div>
